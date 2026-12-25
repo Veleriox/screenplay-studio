@@ -54,6 +54,24 @@
       </div>
     </form>
   </dialog>
+  <dialog id="delete-project-dialog" class="app-dialog delete-project-dialog" aria-labelledby="delete-project-heading">
+    <form id="delete-project-form">
+      <div class="delete-warning-icon" aria-hidden="true">!</div>
+      <h2 id="delete-project-heading">Delete screenplay?</h2>
+      <p class="delete-warning">
+        This permanently deletes this screenplay and all of its scenes and writing.
+        <strong>This action cannot be undone.</strong>
+      </p>
+      <p class="delete-project-title" id="delete-project-title"></p>
+      <label for="delete-project-confirmation">Type the screenplay title exactly to confirm</label>
+      <input id="delete-project-confirmation" name="confirmation" autocomplete="off" spellcheck="false">
+      <p id="delete-project-error" class="form-error" role="alert" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button id="delete-project-cancel" class="quiet-button" type="button">Keep screenplay</button>
+        <button id="delete-project-submit" class="danger-button" type="submit" disabled>Delete screenplay</button>
+      </div>
+    </form>
+  </dialog>
   <script type="module" src="./js/projects.js"></script>
 </body>
 </html>

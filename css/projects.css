@@ -45,3 +45,40 @@
 .app-dialog label span { color: var(--text-faint); }
 .app-dialog input, .app-dialog select, .app-dialog textarea { width: 100%; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.delete-project-dialog { width: min(480px, calc(100% - 32px)); }
+.delete-project-dialog form { gap: 10px; }
+.delete-warning-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--danger);
+  border-radius: 50%;
+  color: var(--danger);
+  font-size: 20px;
+  font-weight: 700;
+}
+.delete-project-dialog h2 { color: var(--danger); }
+.delete-warning { margin: 0; color: var(--text-muted); line-height: 1.55; }
+.delete-warning strong { display: block; margin-top: 5px; color: var(--text); }
+.delete-project-title {
+  margin: 2px 0;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel-strong);
+  color: var(--text);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.danger-button {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+  background: var(--danger);
+  color: #fff;
+  font-weight: 700;
+}
+.danger-button:disabled { opacity: .45; cursor: not-allowed; }
+.danger-button:not(:disabled):hover { filter: brightness(1.08); }

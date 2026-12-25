@@ -12,9 +12,15 @@ const errorElement = document.querySelector("#projects-error");
 const dialog = document.querySelector("#project-dialog");
 const form = document.querySelector("#project-form");
 const dialogError = document.querySelector("#project-dialog-error");
+const deleteDialog = document.querySelector("#delete-project-dialog");
+const deleteForm = document.querySelector("#delete-project-form");
+const deleteConfirmation = document.querySelector("#delete-project-confirmation");
+const deleteButton = document.querySelector("#delete-project-submit");
+const deleteError = document.querySelector("#delete-project-error");
 
 let projects = [];
 let editingProjectId = null;
+let projectToDelete = null;
 
 function render() {
   const term = search.value.trim().toLowerCase();
@@ -82,13 +88,32 @@ function openProject(projectId) {
 }
 
 async function removeProject(project) {
-  if (!window.confirm(`Delete "${project.title}"? This cannot be undone.`)) return;
+  projectToDelete = project;
+  document.querySelector("#delete-project-title").textContent = project.title;
+  deleteConfirmation.value = "";
+  deleteError.textContent = "";
+  deleteButton.disabled = true;
+  deleteDialog.showModal();
+  deleteConfirmation.focus();
+}
+
+async function confirmProjectDeletion(event) {
+  event.preventDefault();
+  if (!projectToDelete || deleteConfirmation.value !== projectToDelete.title) return;
+  deleteButton.disabled = true;
+  deleteButton.textContent = "Deleting...";
+  deleteError.textContent = "";
   try {
-    await deleteProject(user.uid, project.projectId);
-    projects = projects.filter((item) => item.projectId !== project.projectId);
+    await deleteProject(user.uid, projectToDelete.projectId);
+    projects = projects.filter((item) => item.projectId !== projectToDelete.projectId);
+    deleteDialog.close();
+    projectToDelete = null;
     render();
   } catch (error) {
-    errorElement.textContent = formatError(error);
+    deleteError.textContent = formatError(error);
+    deleteButton.disabled = deleteConfirmation.value !== projectToDelete.title;
+  } finally {
+    deleteButton.textContent = "Delete screenplay";
   }
 }
 
@@ -128,6 +153,15 @@ form.addEventListener("submit", async (event) => {
 
 document.querySelector("#new-project-button").addEventListener("click", () => openProjectDialog());
 document.querySelector("#project-dialog-cancel").addEventListener("click", () => dialog.close());
+deleteConfirmation.addEventListener("input", () => {
+  deleteButton.disabled = !projectToDelete || deleteConfirmation.value !== projectToDelete.title;
+  deleteError.textContent = "";
+});
+deleteForm.addEventListener("submit", confirmProjectDeletion);
+document.querySelector("#delete-project-cancel").addEventListener("click", () => {
+  deleteDialog.close();
+  projectToDelete = null;
+});
 document.querySelector("#logout-button").addEventListener("click", async () => {
   await logout();
   window.location.href = "./login.html";
