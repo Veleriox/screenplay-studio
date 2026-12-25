@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editor - Veleriox</title>
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/global.css">
+  <link rel="stylesheet" href="./css/editor.css">
+  <link rel="stylesheet" href="./css/screenplay.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+  <div id="app" class="editor-shell">
+    <header class="editor-toolbar">
+      <button id="back-button" class="icon-button" type="button" title="Back to projects" aria-label="Back to projects">←</button>
+      <div class="editor-project-title" id="project-title">Untitled screenplay</div>
+      <div id="save-status" class="save-status" role="status">Loading...</div>
+      <div class="toolbar-actions">
+        <button id="undo-button" class="icon-button" type="button" title="Undo (Ctrl+Z)">↶</button>
+        <button id="redo-button" class="icon-button" type="button" title="Redo (Ctrl+Shift+Z)">↷</button>
+        <button id="find-button" class="icon-button" type="button" title="Find (Ctrl+F)">⌕</button>
+        <button id="characters-button" class="icon-button" type="button" title="Characters">C</button>
+        <button id="theme-button" class="icon-button" type="button" title="Toggle theme">◐</button>
+        <button id="fullscreen-button" class="icon-button" type="button" title="Fullscreen writing mode">⛶</button>
+        <select id="zoom-select" class="zoom-select" aria-label="Editor zoom">
+          <option value=".75">75%</option>
+          <option value=".85">85%</option>
+          <option value="1" selected>100%</option>
+          <option value="1.15">115%</option>
+          <option value="1.25">125%</option>
+        </select>
+        <button id="export-button" class="toolbar-button" type="button">Export</button>
+        <button id="settings-button" class="icon-button" type="button" title="Settings">⚙</button>
+      </div>
+    </header>
+    <aside id="scene-sidebar" class="scene-sidebar">
+      <div class="sidebar-heading"><span>Scenes</span><button id="add-scene-button" class="icon-button" type="button" title="Add scene">+</button></div>
+      <div id="scene-list" class="scene-list"></div>
+    </aside>
+    <main id="workspace" class="editor-workspace">
+      <p id="editor-error" class="editor-error" role="alert" hidden></p>
+      <div id="pages" class="pages"></div>
+    </main>
+  </div>
+  <dialog id="scene-dialog" class="app-dialog">
+    <form id="scene-form">
+      <h2>Scene heading</h2>
+      <label for="scene-type">Scene type</label>
+      <select id="scene-type" name="headingType">
+        <option value="INT.">INT.</option>
+        <option value="EXT.">EXT.</option>
+        <option value="INT./EXT.">INT./EXT.</option>
+        <option value="I/E">I/E</option>
+      </select>
+      <label for="scene-location">Location</label>
+      <input id="scene-location" name="location" list="location-suggestions" required>
+      <datalist id="location-suggestions"></datalist>
+      <label for="scene-time">Time of day</label>
+      <input id="scene-time" name="timeOfDay" list="time-suggestions" required>
+      <datalist id="time-suggestions">
+        <option value="DAY"></option><option value="NIGHT"></option><option value="MORNING"></option>
+        <option value="EVENING"></option><option value="AFTERNOON"></option><option value="LATER"></option>
+        <option value="CONTINUOUS"></option><option value="SAME TIME"></option>
+        <option value="DAWN"></option><option value="DUSK"></option>
+      </datalist>
+      <p id="scene-dialog-error" class="form-error"></p>
+      <div class="dialog-actions">
+        <button id="scene-dialog-cancel" class="quiet-button" type="button">Cancel</button>
+        <button class="primary-button compact" type="submit">Add scene</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="element-picker" class="element-picker" hidden role="menu" aria-label="Screenplay element"></div>
+  <dialog id="settings-dialog" class="app-dialog">
+    <form id="settings-form">
+      <h2>Screenplay settings</h2>
+      <label for="settings-title">Title</label>
+      <input id="settings-title" name="title" required>
+      <label for="settings-author">Author</label>
+      <input id="settings-author" name="author" required>
+      <label for="settings-format">Type</label>
+      <input id="settings-format" name="format">
+      <label for="settings-logline">Logline</label>
+      <textarea id="settings-logline" name="logline" rows="3"></textarea>
+      <label for="settings-contact">Title-page contact <span>(optional)</span></label>
+      <input id="settings-contact" name="contact">
+      <label for="settings-draft-date">Draft date <span>(optional)</span></label>
+      <input id="settings-draft-date" name="draftDate">
+      <label for="settings-copyright">Copyright <span>(optional)</span></label>
+      <input id="settings-copyright" name="copyright">
+      <label for="settings-page-size">Page size</label>
+      <select id="settings-page-size" name="pageSize"><option>LETTER</option><option>A4</option></select>
+      <div class="dialog-actions">
+        <button id="settings-cancel" class="quiet-button" type="button">Cancel</button>
+        <button class="primary-button compact" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="find-dialog" class="app-dialog find-dialog">
+    <form id="find-form">
+      <h2>Find and replace</h2>
+      <label for="find-query">Find</label>
+      <input id="find-query" name="query" autocomplete="off">
+      <label for="replace-query">Replace with</label>
+      <input id="replace-query" name="replacement" autocomplete="off">
+      <p id="find-count" class="form-success"></p>
+      <div class="dialog-actions">
+        <button id="find-previous" class="quiet-button" type="button">Previous</button>
+        <button id="find-next" class="quiet-button" type="button">Next</button>
+        <button id="replace-one" class="quiet-button" type="button">Replace</button>
+        <button id="replace-all" class="quiet-button" type="button">Replace all</button>
+        <button id="find-close" class="quiet-button" type="button">Close</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="characters-dialog" class="app-dialog characters-dialog">
+    <form id="characters-form">
+      <h2>Characters</h2>
+      <div id="character-list" class="character-list"></div>
+      <label for="character-rename">Rename selected character</label>
+      <input id="character-rename" name="rename" autocomplete="off">
+      <p id="character-error" class="form-error"></p>
+      <div class="dialog-actions">
+        <button id="characters-close" class="quiet-button" type="button">Close</button>
+        <button id="character-save" class="primary-button compact" type="submit">Rename</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="export-dialog" class="app-dialog">
+    <h2>Export or import</h2>
+    <p class="project-meta">Choose a format for the entire screenplay.</p>
+    <div class="dialog-actions export-dialog-actions">
+      <button id="export-pdf" class="toolbar-button" type="button">PDF / Print</button>
+      <button id="export-fountain" class="toolbar-button" type="button">Fountain</button>
+      <button id="export-text" class="toolbar-button" type="button">Plain text</button>
+      <button id="import-fountain" class="toolbar-button" type="button">Import Fountain</button>
+      <button id="export-close" class="quiet-button" type="button">Close</button>
+    </div>
+    <input id="import-fountain-file" type="file" accept=".fountain,.txt,text/plain" hidden>
+  </dialog>
+  <script type="module" src="./js/editor.js?v=editor-fix-2"></script>
+</body>
+</html>

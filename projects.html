@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects - Veleriox</title>
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/global.css">
+  <link rel="stylesheet" href="./css/projects.css">
+</head>
+<body>
+  <div id="app" class="projects-shell">
+    <header class="projects-header">
+      <div class="brand"><div class="brand-mark small">V</div><span>Veleriox</span></div>
+      <button id="logout-button" class="quiet-button" type="button">Log out</button>
+    </header>
+    <main class="projects-main">
+      <div class="projects-heading">
+        <h1>Screenplays</h1>
+        <button id="new-project-button" class="primary-button compact" type="button">New screenplay</button>
+      </div>
+      <div class="projects-controls">
+        <input id="project-search" type="search" placeholder="Search projects" aria-label="Search projects">
+        <select id="project-sort" aria-label="Sort projects">
+          <option value="recent">Recently edited</option>
+          <option value="title">Alphabetical</option>
+        </select>
+      </div>
+      <p id="projects-error" class="form-error" role="alert"></p>
+      <div id="projects-list" class="projects-list" aria-live="polite"></div>
+    </main>
+  </div>
+  <dialog id="project-dialog" class="app-dialog">
+    <form id="project-form" method="dialog">
+      <h2 id="project-dialog-title">New screenplay</h2>
+      <label for="project-title">Screenplay title</label>
+      <input id="project-title" name="title" required>
+      <label for="project-author">Author name</label>
+      <input id="project-author" name="author" required>
+      <label for="project-format">Screenplay type</label>
+      <select id="project-format" name="format">
+        <option>Feature film</option>
+        <option>Short film</option>
+        <option>Television</option>
+        <option>Limited series</option>
+        <option>Other</option>
+      </select>
+      <label for="project-logline">Logline <span>(optional)</span></label>
+      <textarea id="project-logline" name="logline" rows="3"></textarea>
+      <p id="project-dialog-error" class="form-error"></p>
+      <div class="dialog-actions">
+        <button id="project-dialog-cancel" class="quiet-button" type="button">Cancel</button>
+        <button id="project-dialog-submit" class="primary-button compact" type="submit">Create</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="./js/projects.js"></script>
+</body>
+</html>

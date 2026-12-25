@@ -1,0 +1,125 @@
+.screenplay-page {
+  --page-width: 8.5in;
+  --page-height: 11in;
+  width: var(--page-width);
+  height: var(--page-height);
+  flex: 0 0 var(--page-width);
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--paper-text);
+  box-shadow: 0 8px 28px rgba(0,0,0,.22);
+  font-family: "Courier Prime", "Courier New", Courier, monospace;
+  font-size: 12pt;
+  line-height: 1;
+  transform-origin: top center;
+}
+.screenplay-page.a4 { --page-width: 210mm; --page-height: 297mm; }
+.screenplay-page-content {
+  position: absolute;
+  left: 1.5in;
+  right: 1in;
+  top: 1in;
+  bottom: 1in;
+}
+.screenplay-page-number { position: absolute; right: 1in; top: .5in; font-size: 12pt; }
+.title-page-content {
+  position: absolute;
+  left: 1.5in;
+  right: 1in;
+  top: 3.2in;
+  text-align: center;
+  font-family: "Courier Prime", "Courier New", Courier, monospace;
+  font-size: 12pt;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.title-page-content .title-author { margin-top: 36pt; }
+
+@media print {
+  :root { color-scheme: light; }
+  @page { size: Letter; margin: 0; }
+  html, body {
+    width: auto;
+    height: auto;
+    margin: 0;
+    background: white;
+  }
+  .editor-toolbar,
+  .scene-sidebar,
+  .element-picker,
+  dialog,
+  .editor-workspace,
+  .pages::before,
+  .pages::after {
+    display: none !important;
+  }
+  .editor-shell,
+  .pages {
+    display: block;
+    height: auto;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+  }
+  .screenplay-page,
+  .screenplay-page.a4 {
+    width: 8.5in;
+    height: 11in;
+    margin: 0;
+    box-shadow: none;
+    break-after: page;
+    page-break-after: always;
+    transform: none !important;
+  }
+  .screenplay-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+  .screenplay-page-number,
+  .screenplay-block,
+  .title-page-content {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+.screenplay-block {
+  position: relative;
+  width: 100%;
+  min-height: 12pt;
+  margin: 0 0 12pt;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: 1;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  outline: 0;
+}
+.screenplay-block:focus { background: rgba(55, 127, 153, .07); box-shadow: inset 2px 0 0 #397e9b; }
+.element-action { margin-bottom: 12pt; }
+.element-scene { margin-top: 24pt; margin-bottom: 12pt; font-weight: 700; text-transform: uppercase; }
+.element-character {
+  width: 3.9in;
+  margin-left: 2.2in;
+  margin-bottom: 0;
+  text-transform: uppercase;
+}
+.element-dialogue {
+  width: 3.5in;
+  margin-left: 1in;
+  margin-bottom: 12pt;
+}
+.element-parenthetical {
+  width: 2.5in;
+  margin-left: 1.6in;
+  margin-bottom: 0;
+}
+.element-transition { margin-top: 12pt; text-align: right; text-transform: uppercase; }
+.element-shot { margin-top: 12pt; text-transform: uppercase; }
+.element-general { margin-bottom: 12pt; }
+.element-dual { display: grid; grid-template-columns: 1fr 1fr; gap: .35in; }
+.element-dual-column { white-space: pre-wrap; }

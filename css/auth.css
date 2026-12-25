@@ -1,0 +1,40 @@
+.auth-shell {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    linear-gradient(rgba(255,255,255,.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.015) 1px, transparent 1px),
+    var(--bg);
+  background-size: 32px 32px;
+}
+.auth-card {
+  width: min(390px, 100%);
+  padding: 34px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 12px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  font-family: Georgia, serif;
+  font-size: 24px;
+}
+.brand-mark.small { width: 30px; height: 30px; margin: 0; font-size: 17px; }
+.auth-card h1 { margin: 0; font-family: Georgia, serif; font-size: 28px; font-weight: 500; }
+.auth-subtitle { margin: 5px 0 26px; color: var(--text-muted); }
+.auth-card form { display: grid; gap: 8px; text-align: left; }
+.auth-card form label { margin-top: 5px; color: var(--text-muted); }
+.auth-card form input { width: 100%; }
+.auth-card form .primary-button { margin-top: 8px; }
+.auth-links { display: flex; justify-content: space-between; margin-top: 18px; font-size: 13px; }

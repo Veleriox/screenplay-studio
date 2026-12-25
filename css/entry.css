@@ -1,0 +1,52 @@
+.entry-shell {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.entry-card {
+  width: min(390px, 100%);
+  padding: 34px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.entry-card h1 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 28px;
+  font-weight: 500;
+}
+.entry-card > p {
+  margin: 5px 0 24px;
+  color: var(--text-muted);
+}
+.entry-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 42px;
+  color: var(--text-muted);
+}
+.entry-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border-strong);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: entry-spin .8s linear infinite;
+}
+.entry-login-link {
+  display: inline-block;
+  margin-top: 15px;
+  font-size: 13px;
+}
+#entry-retry { display: block; margin: 14px auto 0; }
+#entry-retry[hidden] { display: none; }
+@keyframes entry-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .entry-spinner { animation-duration: 2.5s; }
+}

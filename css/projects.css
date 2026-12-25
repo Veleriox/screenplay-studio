@@ -1,0 +1,47 @@
+.projects-shell { min-height: 100%; }
+.projects-header {
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+.brand { display: flex; align-items: center; gap: 10px; font-family: Georgia, serif; font-size: 17px; }
+.projects-main { max-width: 1080px; margin: 0 auto; padding: 42px 28px; }
+.projects-heading { display: flex; align-items: center; justify-content: space-between; }
+.projects-heading h1 { margin: 0; font-family: Georgia, serif; font-weight: 500; }
+.projects-controls { display: grid; grid-template-columns: 1fr 180px; gap: 10px; margin: 24px 0 12px; }
+.projects-controls input, .projects-controls select { width: 100%; }
+.projects-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.project-card {
+  min-height: 150px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: 18px;
+  text-align: left;
+}
+.project-card:hover { border-color: var(--border-strong); background: var(--panel-strong); }
+.project-card h2 { margin: 0 0 8px; font-family: Georgia, serif; font-size: 18px; }
+.project-meta { color: var(--text-muted); font-size: 12px; line-height: 1.7; }
+.project-card-actions { display: flex; gap: 6px; margin-top: 14px; }
+.project-card-actions button { min-height: 32px; border: 0; background: transparent; color: var(--text-muted); padding: 0 8px; }
+.project-card-actions button:hover { color: var(--text); }
+.app-dialog {
+  width: min(460px, calc(100% - 32px));
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  padding: 22px;
+}
+.app-dialog::backdrop { background: rgba(0,0,0,.58); }
+.app-dialog form { display: grid; gap: 8px; }
+.app-dialog h2 { margin: 0 0 8px; font-family: Georgia, serif; font-weight: 500; }
+.app-dialog label { margin-top: 6px; color: var(--text-muted); }
+.app-dialog label span { color: var(--text-faint); }
+.app-dialog input, .app-dialog select, .app-dialog textarea { width: 100%; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }

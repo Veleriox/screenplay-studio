@@ -1,0 +1,17 @@
+@media (max-width: 900px) {
+  .editor-shell { grid-template-columns: 180px 1fr; }
+  .screenplay-page { --page-width: 680px; --page-height: 880px; }
+}
+@media (max-width: 640px) {
+  .editor-shell { grid-template-columns: 1fr; }
+  .scene-sidebar { display: none; }
+  .editor-toolbar { grid-template-columns: 40px minmax(80px, 1fr) 80px auto; }
+  .toolbar-actions .icon-button:nth-of-type(1),
+  .toolbar-actions .icon-button:nth-of-type(2),
+  .toolbar-actions #settings-button { display: none; }
+  .editor-workspace { padding: 12px 8px 50px; }
+  .screenplay-page { --page-width: 510px; --page-height: 660px; }
+  .projects-controls { grid-template-columns: 1fr; }
+  .projects-header { padding: 0 16px; }
+  .projects-main { padding: 28px 16px; }
+}

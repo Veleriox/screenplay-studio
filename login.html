@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login - Veleriox</title>
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/global.css">
+  <link rel="stylesheet" href="./css/auth.css">
+  <script type="module" src="./js/login.js"></script>
+</head>
+<body>
+  <main class="auth-shell">
+    <section class="auth-card" aria-labelledby="auth-title">
+      <div class="brand-mark" aria-hidden="true">V</div>
+      <h1 id="auth-title">Veleriox</h1>
+      <p class="auth-subtitle">Screenplay Studio</p>
+
+      <form id="login-form" novalidate>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+        <p id="auth-error" class="form-error" role="alert" aria-live="polite"></p>
+        <button id="login-button" class="primary-button" type="submit">Log in</button>
+      </form>
+
+      <div class="auth-links">
+        <a href="./reset-password.html">Forgot password?</a>
+        <a href="./signup.html">Create account</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
