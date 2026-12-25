@@ -10,8 +10,8 @@ import {
   listElements,
   saveAllElements
 } from "./database.js";
-import { ELEMENT_LABELS } from "./elements.js?v=editor-fix-2";
-import { normalizeElementType, renderNextElementPicker, makeBlockElement } from "./screenplay-engine.js?v=editor-fix-2";
+import { ELEMENT_LABELS } from "./elements.js?v=editor-fix-3";
+import { normalizeElementType, renderNextElementPicker, makeBlockElement } from "./screenplay-engine.js?v=editor-fix-3";
 import { paginateElements } from "./pagination.js";
 import { collectCharacters, renameCharacter } from "./characters.js";
 import { serializeFountain, serializePlainText, parseFountain } from "./fountain.js";
@@ -299,7 +299,7 @@ function renderPages() {
   titlePage.append(titleContent);
   pages.append(titlePage);
 
-  const combinedElements = scenes.flatMap((scene) => scene.elements.map((element) => ({ ...element })));
+  const combinedElements = scenes.flatMap((scene) => scene.elements);
   const pageGroups = paginateElements(combinedElements, pageSize);
   pageGroups.forEach((elementGroup, pageIndex) => {
     const page = document.createElement("section");
@@ -311,13 +311,16 @@ function renderPages() {
     page.append(number);
     const content = document.createElement("div");
     content.className = "screenplay-page-content";
-    elementGroup.forEach((element) => content.append(createBlock(element)));
+    elementGroup.forEach((element) => {
+      const ownerScene = scenes.find((scene) => scene.elements.includes(element));
+      if (ownerScene) content.append(createBlock(element, ownerScene.sceneId));
+    });
     page.append(content);
     pages.append(page);
   });
 }
 
-function createBlock(element) {
+function createBlock(element, sceneId) {
   const block = document.createElement("div");
   block.className = `screenplay-block element-${element.type}`;
   block.contentEditable = "true";
@@ -332,51 +335,65 @@ function createBlock(element) {
   block.addEventListener("input", () => {
     element.text = normalizeElementType(element.type, block.textContent);
     if (element.type === "character") block.textContent = element.text;
+    element.updatedAt = new Date();
     markDirty();
   });
-  block.addEventListener("keydown", (event) => handleBlockKeydown(event, element, block));
+  block.addEventListener("focus", () => {
+    if (activeSceneId === sceneId) return;
+    activeSceneId = sceneId;
+    renderSceneList();
+  });
+  block.addEventListener("keydown", (event) => handleBlockKeydown(event, element, block, sceneId));
   block.addEventListener("click", (event) => {
-    if (event.ctrlKey || event.metaKey) openPickerFor(element.elementId);
+    if (event.ctrlKey || event.metaKey) openPickerFor(element.elementId, sceneId);
   });
   return block;
 }
 
-function handleBlockKeydown(event, element, block) {
+function handleBlockKeydown(event, element, block, sceneId) {
   if (event.key === "Enter" && !event.shiftKey) {
     event.preventDefault();
-    openPickerFor(element.elementId);
+    openPickerFor(element.elementId, sceneId);
   } else if (event.key === "Enter" && event.shiftKey) {
     return;
   } else if (event.key === "Tab") {
     event.preventDefault();
-    openPickerFor(element.elementId);
+    openPickerFor(element.elementId, sceneId);
   } else if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
     event.preventDefault();
-    openPickerFor(element.elementId);
+    openPickerFor(element.elementId, sceneId);
   } else if (event.key === "Backspace" && block.textContent === "") {
     event.preventDefault();
-    removeElement(element.elementId);
+    removeElement(element.elementId, sceneId);
   }
 }
 
-function openPickerFor(elementId) {
-  const scene = scenes.find((item) => item.sceneId === activeSceneId);
+function openPickerFor(elementId, sceneId = activeSceneId) {
+  const scene = scenes.find((item) => item.sceneId === sceneId);
+  if (!scene) return;
+  activeSceneId = sceneId;
+  renderSceneList();
   const element = scene.elements.find((item) => item.elementId === elementId);
   if (!element) return;
   pickerAnchorId = elementId;
+  elementPicker.dataset.sceneId = sceneId;
   const block = pages.querySelector(`[data-element-id="${CSS.escape(elementId)}"]`);
   if (!block) return;
   const rect = block.getBoundingClientRect();
-  renderNextElementPicker(element.type, elementPicker, (type) => insertElementAfter(elementId, type));
+  renderNextElementPicker(element.type, elementPicker, (type) => insertElementAfter(elementId, type, sceneId));
   elementPicker.hidden = false;
   elementPicker.style.left = `${Math.min(rect.left, window.innerWidth - 220)}px`;
   elementPicker.style.top = `${Math.min(rect.bottom + 4, window.innerHeight - 260)}px`;
   const actions = [
-    ["Duplicate", () => duplicateElement(elementId)],
-    ["Move up", () => moveElement(elementId, -1)],
-    ["Move down", () => moveElement(elementId, 1)],
-    ["Delete", () => removeElement(elementId)]
+    ["Duplicate", () => duplicateElement(elementId, sceneId)],
+    ["Move up", () => moveElement(elementId, -1, sceneId)],
+    ["Move down", () => moveElement(elementId, 1, sceneId)],
+    ["Delete", () => removeElement(elementId, sceneId)]
   ];
+  const actionHeading = document.createElement("div");
+  actionHeading.className = "picker-group-label";
+  actionHeading.textContent = "Block actions";
+  elementPicker.append(actionHeading);
   actions.forEach(([label, action]) => {
     const button = document.createElement("button");
     button.type = "button";
@@ -390,15 +407,18 @@ function openPickerFor(elementId) {
   elementPicker.querySelector("button")?.focus();
 }
 
-function insertElementAfter(elementId, type) {
+function insertElementAfter(elementId, type, sceneId = activeSceneId) {
   elementPicker.hidden = true;
   if (type === "scene") {
+    activeSceneId = sceneId;
+    pickerAnchorId = elementId;
     sceneDialog.showModal();
     document.querySelector("#scene-location").focus();
     return;
   }
 
-  const scene = scenes.find((item) => item.sceneId === activeSceneId);
+  const scene = scenes.find((item) => item.sceneId === sceneId);
+  if (!scene) return;
   const index = scene.elements.findIndex((element) => element.elementId === elementId);
   if (index < 0) return;
 
@@ -407,24 +427,25 @@ function insertElementAfter(elementId, type) {
       element.type === "character" || element.type === "scene" || element.type === "action"
     );
     if (type === "dialogue" && sequenceStart?.type !== "character") {
-      return openPickerFor(elementId);
+      return openPickerFor(elementId, sceneId);
     }
   }
 
   history.checkpoint(snapshot());
   const order = index + 1;
-  scene.elements.splice(order, 0, makeBlockElement(type, "", order));
+  const inserted = makeBlockElement(type, "", order);
+  scene.elements.splice(order, 0, inserted);
   scene.elements.forEach((element, elementIndex) => { element.order = elementIndex; });
   renderPages();
   markDirty();
   requestAnimationFrame(() => {
-    const inserted = pages.querySelectorAll(".screenplay-block")[order];
-    inserted?.focus();
+    pages.querySelector(`[data-element-id="${CSS.escape(inserted.elementId)}"]`)?.focus();
   });
 }
 
-function removeElement(elementId) {
-  const scene = scenes.find((item) => item.sceneId === activeSceneId);
+function removeElement(elementId, sceneId = activeSceneId) {
+  const scene = scenes.find((item) => item.sceneId === sceneId);
+  if (!scene) return;
   if (scene.elements.length <= 1) return;
   const index = scene.elements.findIndex((element) => element.elementId === elementId);
   if (index < 0) return;
@@ -435,8 +456,9 @@ function removeElement(elementId) {
   markDirty();
 }
 
-function duplicateElement(elementId) {
-  const scene = scenes.find((item) => item.sceneId === activeSceneId);
+function duplicateElement(elementId, sceneId = activeSceneId) {
+  const scene = scenes.find((item) => item.sceneId === sceneId);
+  if (!scene) return;
   const index = scene.elements.findIndex((element) => element.elementId === elementId);
   if (index < 0) return;
   history.checkpoint(snapshot());
@@ -447,8 +469,9 @@ function duplicateElement(elementId) {
   markDirty();
 }
 
-function moveElement(elementId, offset) {
-  const scene = scenes.find((item) => item.sceneId === activeSceneId);
+function moveElement(elementId, offset, sceneId = activeSceneId) {
+  const scene = scenes.find((item) => item.sceneId === sceneId);
+  if (!scene) return;
   const index = scene.elements.findIndex((element) => element.elementId === elementId);
   const target = index + offset;
   if (index < 0 || target < 0 || target >= scene.elements.length) return;

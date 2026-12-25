@@ -80,6 +80,7 @@
   padding: 0 9px;
 }
 .element-picker button:hover, .element-picker button.active { background: var(--surface); color: var(--accent); }
+.picker-group-label { padding: 7px 9px 4px; color: var(--text-faint); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
 .zoom-select { width: 70px; height: 34px; padding: 0 6px; margin: 0 4px; }
 .find-dialog { width: min(520px, calc(100% - 32px)); }
 .characters-dialog { width: min(520px, calc(100% - 32px)); }

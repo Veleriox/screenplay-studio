@@ -1,4 +1,4 @@
-import { ELEMENT_LABELS, NEXT_ELEMENTS, createElement, formatCharacterName } from "./elements.js?v=editor-fix-2";
+import { ELEMENT_LABELS, NEXT_ELEMENTS, createElement, formatCharacterName } from "./elements.js?v=editor-fix-3";
 
 export function normalizeElementType(type, text) {
   if (type === "character") return formatCharacterName(text);
@@ -9,6 +9,10 @@ export function normalizeElementType(type, text) {
 
 export function renderNextElementPicker(type, container, callback) {
   container.innerHTML = "";
+  const heading = document.createElement("div");
+  heading.className = "picker-group-label";
+  heading.textContent = "Next element";
+  container.append(heading);
   const suggestions = NEXT_ELEMENTS[type] || ["action", "character", "scene"];
   suggestions.forEach((suggestion, index) => {
     const button = document.createElement("button");
