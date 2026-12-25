@@ -3,6 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17191d">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <title>Login - Veleriox</title>
   <link rel="stylesheet" href="./css/variables.css">
   <link rel="stylesheet" href="./css/global.css">
@@ -31,7 +35,9 @@
         <a href="./reset-password.html">Forgot password?</a>
         <a href="./signup.html">Create account</a>
       </div>
+      <button id="install-app-button" class="quiet-button install-app-button" type="button" hidden>Install app</button>
     </section>
   </main>
+  <script type="module" src="./js/pwa.js"></script>
 </body>
 </html>

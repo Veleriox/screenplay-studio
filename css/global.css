@@ -16,6 +16,7 @@ button, a, input, select, textarea { outline: none; }
   box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--focus);
 }
 button { cursor: pointer; }
+button[hidden] { display: none !important; }
 a { color: var(--accent); }
 .primary-button, .toolbar-button, .quiet-button, .icon-button {
   border: 1px solid var(--border);

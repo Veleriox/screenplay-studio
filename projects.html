@@ -3,6 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17191d">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <title>Projects - Veleriox</title>
   <link rel="stylesheet" href="./css/variables.css">
   <link rel="stylesheet" href="./css/global.css">
@@ -12,7 +16,10 @@
   <div id="app" class="projects-shell">
     <header class="projects-header">
       <div class="brand"><div class="brand-mark small">V</div><span>Veleriox</span></div>
-      <button id="logout-button" class="quiet-button" type="button">Log out</button>
+      <div class="projects-header-actions">
+        <button id="install-app-button" class="quiet-button install-app-button" type="button" hidden>Install app</button>
+        <button id="logout-button" class="quiet-button" type="button">Log out</button>
+      </div>
     </header>
     <main class="projects-main">
       <div class="projects-heading">
@@ -73,5 +80,6 @@
     </form>
   </dialog>
   <script type="module" src="./js/projects.js"></script>
+  <script type="module" src="./js/pwa.js"></script>
 </body>
 </html>

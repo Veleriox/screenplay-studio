@@ -9,6 +9,7 @@
   background: var(--panel);
 }
 .brand { display: flex; align-items: center; gap: 10px; font-family: Georgia, serif; font-size: 17px; }
+.projects-header-actions { display: flex; align-items: center; gap: 8px; }
 .projects-main { max-width: 1080px; margin: 0 auto; padding: 42px 28px; }
 .projects-heading { display: flex; align-items: center; justify-content: space-between; }
 .projects-heading h1 { margin: 0; font-family: Georgia, serif; font-weight: 500; }

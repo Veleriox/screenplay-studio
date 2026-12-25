@@ -9,6 +9,8 @@
   .toolbar-actions .icon-button:nth-of-type(1),
   .toolbar-actions .icon-button:nth-of-type(2),
   .toolbar-actions #settings-button { display: none; }
+  .toolbar-actions #install-app-button { display: inline-flex; align-items: center; padding: 0 8px; font-size: 12px; }
+  .toolbar-actions #install-app-button[hidden] { display: none; }
   .editor-workspace { padding: 12px 8px 50px; }
   .screenplay-page { --page-width: 510px; --page-height: 660px; }
   .projects-controls { grid-template-columns: 1fr; }

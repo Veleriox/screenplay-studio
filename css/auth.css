@@ -38,3 +38,4 @@
 .auth-card form input { width: 100%; }
 .auth-card form .primary-button { margin-top: 8px; }
 .auth-links { display: flex; justify-content: space-between; margin-top: 18px; font-size: 13px; }
+.install-app-button { margin-top: 18px; }
